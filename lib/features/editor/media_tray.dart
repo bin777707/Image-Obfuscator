@@ -204,6 +204,25 @@ class MediaTray extends StatelessWidget {
               ),
             ],
           ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              link(
+                c,
+                '按顺序导入',
+                () => store.input('gallery', organizeAfter: true),
+                icon: Icons.touch_app_outlined,
+                key: const ValueKey('orderedImport'),
+              ),
+              link(
+                c,
+                '第三方程序打开',
+                () => store.input('external', organizeAfter: true),
+                icon: Icons.open_in_new_rounded,
+                key: const ValueKey('externalPicker'),
+              ),
+            ],
+          ),
         ],
       ),
     );

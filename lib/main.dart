@@ -33,7 +33,7 @@ part 'features/trial/trial.dart';
 part 'features/about/about_page.dart';
 part 'features/about/licenses.dart';
 
-const appVersion = '2.1.1';
+const appVersion = '2.1.2';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

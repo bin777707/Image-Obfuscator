@@ -203,7 +203,20 @@ public final class MainActivity extends FlutterActivity implements MethodChannel
             startActivityForResult(Intent.createChooser(intent, "从图库选择"), PICK);
             return;
         }
+        if ("external".equals(kind)) {
+            startActivityForResult(externalIntent(), PICK);
+            return;
+        }
         startActivityForResult(documentIntent(kind), PICK);
+    }
+
+    static Intent externalIntent() {
+        Intent request =
+                new Intent(Intent.ACTION_GET_CONTENT)
+                        .addCategory(Intent.CATEGORY_OPENABLE)
+                        .setType("image/*")
+                        .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+        return Intent.createChooser(request, "第三方程序打开");
     }
 
     @android.annotation.TargetApi(33)

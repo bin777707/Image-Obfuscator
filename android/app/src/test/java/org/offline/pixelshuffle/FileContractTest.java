@@ -29,6 +29,13 @@ public class FileContractTest extends StudioFixture {
                 photos.getBooleanExtra(
                         android.provider.MediaStore.EXTRA_PICK_IMAGES_IN_ORDER, false));
         assertTrue(photos.getIntExtra(android.provider.MediaStore.EXTRA_PICK_IMAGES_MAX, 0) > 1);
+        Intent external = MainActivity.externalIntent();
+        assertEquals(Intent.ACTION_CHOOSER, external.getAction());
+        Intent request = external.getParcelableExtra(Intent.EXTRA_INTENT);
+        assertNotNull(request);
+        assertEquals(Intent.ACTION_GET_CONTENT, request.getAction());
+        assertEquals("image/*", request.getType());
+        assertTrue(request.getBooleanExtra(Intent.EXTRA_ALLOW_MULTIPLE, false));
         Intent chart = MainActivity.documentIntent("chart"),
                 pack = MainActivity.documentIntent("zip");
         assertEquals(Intent.ACTION_OPEN_DOCUMENT, chart.getAction());

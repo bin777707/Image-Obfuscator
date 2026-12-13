@@ -6,6 +6,8 @@
 .pub-cache/
 .pub/
 .fvm/
+tools/.sdk/
+tools/.downloads/
 **/build/
 /coverage/
 /doc/api/

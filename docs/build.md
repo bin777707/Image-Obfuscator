@@ -58,6 +58,16 @@ flutter test --no-pub test/studio_test.dart --name 'Tap|Motion'
 
 ## 3. 生成发行 APK
 
+### Windows 自动准备工具链
+
+在 Windows 上可运行仓库内的 PowerShell 脚本。它从官方地址下载 Flutter 3.50.2 和 Android Command-line Tools，并在 `tools/.sdk/` 安装本地 SDK（该目录已加入忽略规则）；需要 Java 17+ 和网络连接。
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/build-windows.ps1
+```
+
+脚本执行 Flutter 分析、测试，并构建 ARM64 / ARMv7 分架构发行 APK。产物位于 `build/app/outputs/flutter-apk/`。仓库的 GitHub Actions「Windows release build」也可手动触发，成功后会提供 14 天有效的 APK 构建产物。
+
 ### 分阶段构建（本仓库验证方式）
 
 ```bash

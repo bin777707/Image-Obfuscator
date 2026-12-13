@@ -257,6 +257,7 @@ class Studio extends ChangeNotifier {
     String kind, {
     String into = 'edit',
     bool replace = false,
+    bool organizeAfter = false,
   }) async {
     final list = await pick(kind);
     if (list.isEmpty || !alive) return;
@@ -266,6 +267,7 @@ class Studio extends ChangeNotifier {
       archive: kind == 'zip',
       forHistory: into == 'history',
       replace: replace,
+      organizeAfter: organizeAfter && list.length > 1,
     );
   }
 
@@ -489,6 +491,7 @@ class Studio extends ChangeNotifier {
     bool replace = false,
     bool forHistory = false,
     bool sample = false,
+    bool organizeAfter = false,
   }) async {
     final d = await work('scan', archive ? '正在读取压缩包' : '正在添加图片', {
       'uris': ids,
@@ -558,6 +561,7 @@ class Studio extends ChangeNotifier {
     } else if (chart != null && !fromPackage && empty && !forHistory) {
       note('保留当前编排。可在「套用步骤」里选用包内步骤图。');
     }
+    if (organizeAfter && entries.length > 1) await organize();
   }
 
   Future<void> clearBin(bool reader) async {

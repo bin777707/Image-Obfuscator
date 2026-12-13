@@ -2,6 +2,30 @@ part of '../studio_test.dart';
 
 void registerEditorCases() {
   testWidgets(
+    'External picker imports images and opens ordered selection',
+    (t) async {
+      final m = Host()..files = ['first', 'second', 'third'];
+      await m.launch(t);
+      await tap(t, key('externalPicker'));
+      expect(
+        m.calls.any(
+          (call) =>
+              call.method == 'pick' &&
+              (call.arguments as Wire)['kind'] == 'external',
+        ),
+        isTrue,
+      );
+      expect(find.byType(Organizer), findsOneWidget);
+      await text(t, '点选排序');
+      await tap(t, key('move-2'));
+      await tap(t, key('move-1'));
+      await tap(t, key('move-3'));
+      await tap(t, key('acceptOrder'));
+      expect(m.store.order.selected, [2, 1, 3]);
+    },
+  );
+
+  testWidgets(
     'Single: plus button, 3 steps in order, rollback, redo, inverse and chart export',
     (t) async {
       final m = Host();
