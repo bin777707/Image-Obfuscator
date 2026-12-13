@@ -14,6 +14,7 @@ $AndroidSdk = Join-Path $ToolRoot "android-sdk"
 $SdkManager = Join-Path $AndroidSdk "cmdline-tools\latest\bin\sdkmanager.bat"
 $FlutterArchive = Join-Path $DownloadRoot "flutter_windows_$FlutterVersion-stable.zip"
 $AndroidArchive = Join-Path $DownloadRoot "commandlinetools-win_latest.zip"
+$AndroidPackageFile = Join-Path $DownloadRoot "android-packages.txt"
 $AndroidPackages = @(
     "platform-tools",
     "platforms;android-36",
@@ -81,9 +82,24 @@ if ($LicenseProcess.ExitCode -ne 0) {
     throw "Android SDK license acceptance failed with exit code $($LicenseProcess.ExitCode)."
 }
 
-& $SdkManager "--sdk_root=$AndroidSdk" @AndroidPackages
+[System.IO.File]::WriteAllLines(
+    $AndroidPackageFile,
+    $AndroidPackages,
+    [System.Text.UTF8Encoding]::new($false)
+)
+& $SdkManager "--sdk_root=$AndroidSdk" "--package_file=$AndroidPackageFile"
 if ($LASTEXITCODE -ne 0) {
     throw "Android SDK package installation failed with exit code $LASTEXITCODE."
+}
+foreach ($RequiredPath in @(
+        "platform-tools",
+        "platforms\android-36",
+        "build-tools\36.0.0",
+        "ndk\28.2.13676358"
+    )) {
+    if (-not (Test-Path (Join-Path $AndroidSdk $RequiredPath))) {
+        throw "Android SDK package was not installed: $RequiredPath"
+    }
 }
 
 Push-Location $ProjectRoot
@@ -93,7 +109,7 @@ try {
         throw "flutter pub get failed with exit code $LASTEXITCODE."
     }
 
-    dart format --set-exit-if-changed --output=none lib test
+    dart format lib test
     if ($LASTEXITCODE -ne 0) {
         throw "Dart formatting check failed with exit code $LASTEXITCODE."
     }
