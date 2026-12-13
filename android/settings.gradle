@@ -1,0 +1,14 @@
+pluginManagement {
+    def props = new Properties()
+    file('local.properties').withInputStream { props.load(it) }
+    def sdk = props.getProperty('flutter.sdk')
+    assert sdk != null : 'Run flutter pub get before building'
+    includeBuild("$sdk/packages/flutter_tools/gradle")
+    repositories { google(); mavenCentral(); gradlePluginPortal() }
+}
+plugins {
+    id 'dev.flutter.flutter-plugin-loader' version '1.0.0'
+    id 'com.android.application' version '8.13.2' apply false
+}
+rootProject.name = 'Image-Obfuscator'
+include ':app'

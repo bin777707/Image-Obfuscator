@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">图片混淆</string>
+    <color name="icon_white">#FFFFFFFF</color>
+    <color name="window">#F7F8FC</color>
+    <style name="LaunchTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/window</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:colorAccent">#594BE0</item>
+    </style>
+    <style name="NormalTheme" parent="LaunchTheme" />
+</resources>

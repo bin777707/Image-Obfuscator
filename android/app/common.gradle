@@ -1,0 +1,43 @@
+android {
+    namespace 'org.offline.pixelshuffle'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+    defaultConfig {
+        applicationId 'org.offline.pixelshuffle.studio21'
+        minSdk 24
+        targetSdk 36
+        versionCode 6
+        versionName '2.1.1'
+        resourceConfigurations += ['zh','en']
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    packaging { jniLibs { useLegacyPackaging true } }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    testOptions { unitTests.includeAndroidResources = true }
+}
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+}
+tasks.withType(Test).configureEach {
+    // Archives are test inputs outside src/. Recheck them when a sample is replaced.
+    inputs.file(rootProject.file('../docs/example-steps.png'))
+    inputs.file(rootProject.file('../examples/quickstart.zip'))
+    inputs.files(rootProject.fileTree('test_data') { include 'legacy.zip', 'v2.zip', 'v21.zip' })
+    maxHeapSize='490m'
+    maxParallelForks=1
+    jvmArgs '-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-Dfile.encoding=UTF-8'
+    if (project.hasProperty('testSdkDir')) {
+        systemProperty 'robolectric.dependency.dir', project.property('testSdkDir')
+        systemProperty 'robolectric.offline', 'true'
+    }
+}

@@ -1,0 +1,42 @@
+name: 问题反馈
+description: 报告图片处理、导入、导出、阅读或界面问题
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        反馈会公开。请不要上传私人图片、真实种子、含个人信息的日志或实际使用的 step.png。
+        如果可以，请用内置示例或仓库里的 examples/quickstart.zip 复现。
+  - type: input
+    id: version
+    attributes:
+      label: 应用版本与来源
+      placeholder: 例如 2.1.1，ARM64 发行包或具体提交号
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 设备与 Android 版本
+      placeholder: 例如 Android 14，某型号手机，系统文件管理器
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何复现？
+      description: 说明入口、文件格式、操作步骤和出现频率。排序问题可用 A/B/C 代替原文件名。
+      placeholder: |
+        1. 打开「处理 → 文件」，依次导入 A、B、C
+        2. 点「选择与排序」……
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: 预期与实际结果
+      value: |
+        预期：
+        实际：
+    validations:
+      required: true

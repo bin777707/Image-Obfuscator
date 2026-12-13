@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' }
+apply from: 'common.gradle'
+def engine=providers.gradleProperty('engineRevision').get()
+android {
+    sourceSets {
+        main {
+            assets.srcDirs += [rootProject.file('../build/aotPackage/assets')]
+            jniLibs.srcDirs += [rootProject.file('../build/aotPackage/lib')]
+        }
+    }
+    splits {
+        abi {
+            enable true
+            reset()
+            include 'arm64-v8a', 'armeabi-v7a'
+            universalApk false
+        }
+    }
+    packaging { jniLibs { keepDebugSymbols += ['**/*.so'] } } // Both .so files are already stripped.
+}
+dependencies { implementation "io.flutter:flutter_embedding_release:1.0.0-${engine}" }

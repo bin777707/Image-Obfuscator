@@ -1,0 +1,13 @@
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url = uri('https://storage.googleapis.com/download.flutter.io') }
+    }
+}
+rootProject.layout.buildDirectory.set(file('../build'))
+subprojects {
+    layout.buildDirectory.set(rootProject.layout.buildDirectory.dir(project.name))
+}
+subprojects { evaluationDependsOn(':app') }
+tasks.register('clean', Delete) { delete rootProject.layout.buildDirectory }

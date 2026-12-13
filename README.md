@@ -1,53 +1,45 @@
-![Image-Obfuscator 图片混淆：左边是分块打乱的海岸，右边是还原后的灯塔](docs/images/cover.webp)
+![Image-Obfuscator：混淆后的海岸图片与还原后的灯塔](docs/images/cover.webp)
 
 # 图片混淆 · Image-Obfuscator
 
-把一组图片按你选的顺序打乱像素，连同操作步骤打成一个 ZIP。接收方在「阅读」里打开，翻到哪一页，就还原哪一页。也可以只处理一张图片，逐步对比、回退和重做。
+面向 Android 的离线图片混淆与还原工具，支持多步操作、批量排序、步骤图和 ZIP / CBZ 阅读。使用 Flutter 构建界面，Android 原生层处理像素与压缩包；发行版无需账号，也不申请联网权限。
 
-Offline image scrambling, restoration and ZIP/CBZ reading for Android. Built with Flutter and Java.
+**2.1.1** · Android 7.0+ · 中文界面 · MIT
 
-**2.1.1** · Android 7.0+ · 中文界面 · 无需账号 · 发行版不申请联网权限
+[使用指南](docs/usage.md) · [源码导览](docs/architecture.md) · [构建与测试](docs/build.md) · [文件格式](docs/format.md) · [更新记录](CHANGELOG.md)
 
-[使用指南](docs/usage.md) · [两页示例 ZIP](examples/quickstart.zip) · [更新记录](CHANGELOG.md) · [构建与测试](docs/build.md) · [源码导览](docs/architecture.md)
+> **安全提示：** 图片混淆不是加密。步骤图可能包含还原所需的种子，不适用于保护敏感文件；请使用专门的加密工具。
 
-## 先试一次还原
+## 实现思路
 
-1. **安装**：在仓库的 Releases 中选择一个 APK。大多数手机选 `arm64`，仅支持 32 位 ARM 的设备选 `armv7`。如果只有源码，见[自行构建](docs/build.md)。
-2. **下载**：[quickstart.zip](examples/quickstart.zip)（约 473 KiB）。在文件页下载原文件，不要解压，也不要选整个工程的源码 ZIP。
-3. **打开**：「阅读 → 打开 ZIP / CBZ」选择这个文件。先看到海边的灯塔，再看到湖上的帆船，就说明两页都已还原。包里的 `step.png` 不占页码。
+- **分层处理：** Flutter 负责界面、用户操作和会话；通过 `org.offline.pixelshuffle/studio2` MethodChannel 请求 Android 原生层完成解码、像素变换、ZIP 读写和导出。全尺寸像素与文件流不经 Flutter 通道传递。
+- **用计划描述可逆操作：** `Op` 表示单步算法或格式切换，`Plan` 负责组合、重排、切片和生成逆向操作。缺失种子以 `null` 表示，空字符串仍是有效值。
+- **身份与顺序分离：** 队列条目使用稳定 ID；导入序号、屏幕位置和最终输出页码分别处理，排序与跳过失败项不会混淆条目身份。
+- **异步任务可取消：** `Studio` 集中管理平台调用和会话状态，以 ticket 忽略或取消过期任务；大图和压缩包由原生端按需读取、处理。
 
-> **混淆不等于保密。** 步骤图默认嵌入种子，另一台设备也能直接读取。若不希望随图提供种子，请关闭「嵌入种子」，而不只是关闭图面显示。敏感文件请使用专门的加密工具。[了解文件格式](docs/format.md)
+## 代码结构
 
-## 从选图到阅读
+| 路径 | 职责 |
+| --- | --- |
+| `lib/main.dart`、`lib/ui/` | 应用入口、主题、通用控件与布局 |
+| `lib/app/` | Flutter 会话状态、导航及平台桥接 |
+| `lib/core/` | 操作计划、队列模型与许可数据 |
+| `lib/features/` | 编辑、历史、导出、阅读、排序、试错和关于页面 |
+| `android/app/src/main/java/org/offline/pixelshuffle/` | 文件选择、像素引擎、步骤记录、工作队列及 ZIP 处理 |
+| `test/`、`android/app/src/test/` | Dart 组件与模型测试、Java 像素回归和 Android 集成测试 |
 
-<p align="center">
-  <a href="docs/screens/single.webp"><img src="docs/screens/single.webp" width="23%" alt="处理：单张图片和多步编排"></a>
-  <a href="docs/screens/tap-order.webp"><img src="docs/screens/tap-order.webp" width="23%" alt="选择与排序：按点选次序编号"></a>
-  <a href="docs/screens/named-export.webp"><img src="docs/screens/named-export.webp" width="23%" alt="打包导出：文件名与种子选项"></a>
-  <a href="docs/screens/comic.webp"><img src="docs/screens/comic.webp" width="23%" alt="阅读：按需还原的连续长卷"></a>
-</p>
+更详细的模块关系和数据流见[源码导览](docs/architecture.md)；算法步骤与步骤图格式见[文件格式说明](docs/format.md)。
 
-- **处理**：12 种算法，每步分别选择方向、轮数和种子。单张和多张共用一套编排。需要还原时尽量全程使用 PNG。
-- **排序**：导入号不随拖动改变。想先看第 4、3、1 张？在「选择与排序 → 点选排序」依次点它们，确认后就是这三页。
-- **导出**：单图、步骤 PNG 或自定义名称的 ZIP。可分别控制是否附步骤、是否嵌入种子、是否把种子画在图面上。
-- **阅读**：支持连续长卷、左右单页、缩放、继续阅读和导出本页。阅读队列独立于处理队列。
+## 开发与验证
 
-[查看全部界面](docs/screens/README.md) · [独立步骤图样本](docs/example-steps.png) · [2.1.1 发行说明](docs/releases/v2.1.1.md) · [安装包校验与测试结果](docs/verification.md)
-
-## 开发
-
-界面在 [`lib/features/`](lib/features/)，会话状态在 [`lib/app/`](lib/app/)，图片处理与文件读写在 [Android 原生层](android/app/src/main/java/org/offline/pixelshuffle/)。没有 WebView 或配套服务器。
+验证环境为 Flutter 3.38.9、Dart 3.10.8、JDK 21。配置好 Flutter 与 Android 工具链后，在项目根目录运行：
 
 ```bash
-# 项目根目录；使用 Flutter 3.38.9 和 JDK 21
-./tools/check.sh           # Dart 格式、静态分析、Flutter 测试、Java 像素回归
-./tools/check.sh --android # 同上，另跑 Android 集成测试；需先配置 SDK
+bash tools/check.sh
 ```
 
-[构建 APK](docs/build.md) · [模块与数据流](docs/architecture.md) · [步骤图和接口](docs/format.md) · [贡献说明](CONTRIBUTING.md)
+此命令运行 Dart 格式检查、静态分析、Flutter 测试及 Java 像素回归。配置 `FLUTTER_ROOT` 和 `ANDROID_HOME` 后，可运行 `bash tools/check.sh --android` 增加 Android 集成测试。完整环境说明见[构建文档](docs/build.md)。
 
 ## 许可
 
-[MIT](LICENSE) © 2026 RyanbinZ · design by RyanbinZ · [第三方许可](THIRD_PARTY.md)
-
-开发过程使用了 AI 辅助。图片处理本身在设备上完成，不调用在线模型。
+项目采用 [MIT 许可证](LICENSE)。依赖项许可见 [第三方许可说明](THIRD_PARTY.md)。

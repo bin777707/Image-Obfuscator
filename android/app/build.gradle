@@ -1,0 +1,13 @@
+plugins {
+    id 'com.android.application'
+    id 'dev.flutter.flutter-gradle-plugin'
+}
+apply from: 'common.gradle'
+android {
+    ndkVersion flutter.ndkVersion
+    defaultConfig {
+        versionCode flutter.versionCode
+        versionName flutter.versionName
+    }
+}
+flutter { source '../..' }

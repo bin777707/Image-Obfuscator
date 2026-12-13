@@ -1,0 +1,23 @@
+name: 功能建议
+description: 描述希望简化的操作或尚未支持的场景
+title: "[建议] "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 目前在哪一步遇到困难？
+      description: 说明当前流程和卡住的地方即可，不需要提供私人文件或真实种子。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 希望怎样操作？
+      description: 用一个具体例子说明理想的输入、步骤和结果。
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: 兼容或性能要求（可选）
+      placeholder: 例如需要兼容已有步骤图，或在小内存设备上离线运行。
