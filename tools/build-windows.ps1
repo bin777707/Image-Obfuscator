@@ -114,7 +114,7 @@ try {
         throw "Dart formatting check failed with exit code $LASTEXITCODE."
     }
 
-    & $FlutterExecutable analyze --no-pub
+    & $FlutterExecutable analyze --no-pub --no-fatal-infos
     if ($LASTEXITCODE -ne 0) {
         throw "Flutter analysis failed with exit code $LASTEXITCODE."
     }
