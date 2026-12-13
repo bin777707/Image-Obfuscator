@@ -11,7 +11,7 @@
 | Flutter / Dart | Flutter 3.38.9 stable，配套 Dart 3.10.8。保留 `pubspec.lock`。 |
 | Java | JDK 21（含 `javac`），源码级别 17。 |
 | Android | Platform 36，Build Tools 36.0.0，Platform Tools；最低运行版本 API 24。 |
-| Gradle / AGP | 仓库内的 Gradle Wrapper 8.13，Android Gradle Plugin 8.13.2。 |
+| Gradle / AGP | 仓库内的 Gradle Wrapper 9.3.1，Android Gradle Plugin 9.1.0。 |
 | 常规 Flutter 构建 | Flutter 3.38.9 指定 NDK `28.2.13676358`，用 SDK Manager 安装。 |
 | 分阶段构建 | Bash、`unzip`、`llvm-strip`（验证用 LLVM 19，也可用 NDK 内的版本）。不要求安装完整 NDK。 |
 
@@ -76,7 +76,7 @@ export STRIP="$(command -v llvm-strip)"
 ./tools/stage-release.sh
 ```
 
-如果系统命令是 `llvm-strip-19`，可设置 `STRIP` 为它的完整路径。脚本先用 Flutter 编译 ARM64 和 ARMv7 的 AOT，提取同一引擎版本的库，再用 Gradle、R8 和资源裁剪打包。两个阶段串行执行，不复制第二份业务代码。默认使用仓库里的 Wrapper；已有 Gradle 8.13 可设置 `GRADLE_CMD=gradle`。
+如果系统命令是 `llvm-strip-19`，可设置 `STRIP` 为它的完整路径。脚本先用 Flutter 编译 ARM64 和 ARMv7 的 AOT，提取同一引擎版本的库，再用 Gradle、R8 和资源裁剪打包。两个阶段串行执行，不复制第二份业务代码。默认使用仓库里的 Wrapper；已有 Gradle 9.3.1 可设置 `GRADLE_CMD=gradle`。
 
 输出均**未签名**，还不能直接安装：
 
