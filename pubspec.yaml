@@ -1,0 +1,18 @@
+name: image_shuffle
+description: 图片混淆 · 在 Android 上离线混淆与还原图片，支持批量处理、步骤图和 ZIP / CBZ 阅读。
+publish_to: none
+version: 2.1.1+6
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/

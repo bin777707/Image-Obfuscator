@@ -1,0 +1,16 @@
+# Keep shell scripts runnable and the Windows wrapper in its original CRLF form.
+* text=auto eol=lf
+*.sh text eol=lf
+android/gradlew text eol=lf
+android/gradlew.bat -text
+*.png binary
+*.webp binary
+*.ico binary
+*.zip binary
+*.jar binary
+*.cbz binary
+*.mp4 binary
+android/gradle/wrapper/** linguist-vendored
+android/gradlew* linguist-vendored
+android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java linguist-generated
+docs/** linguist-documentation
