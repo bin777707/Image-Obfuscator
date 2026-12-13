@@ -124,7 +124,7 @@ try {
         throw "Flutter tests failed with exit code $LASTEXITCODE."
     }
 
-    & $FlutterExecutable build apk --release --split-per-abi --target-platform android-arm64,android-arm
+    & $FlutterExecutable build apk --release --split-per-abi --target-platform android-arm64,android-arm --android-skip-build-dependency-validation
     if ($LASTEXITCODE -ne 0) {
         throw "Release APK build failed with exit code $LASTEXITCODE."
     }
